@@ -14,7 +14,7 @@ import writerelay "github.com/johnathondillon/write-relay/sdk/go"
 ```
 
 This package is part of the repository's Go module and currently requires
-Go 1.26.8 or newer. It has no separate module version or standalone SDK release.
+Go 1.26.11 or newer. It has no separate module version or standalone SDK release.
 It imports pgx and the standard library, with no daemon or SQLite runtime imports.
 To try this checkout from another Go application, use a local module replacement:
 

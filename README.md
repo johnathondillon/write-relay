@@ -181,7 +181,7 @@ For a browser-based walkthrough with no local Go or Node setup, run the
 demonstrates committed events, rollback, automatic retry, duplicate handling,
 and manual dead-letter redrive using a separate certificate service.
 
-Prerequisites are Go 1.26.8 or newer, Docker Compose, and optionally `psql`.
+Prerequisites are Go 1.26.11 or newer, Docker Compose, and optionally `psql`.
 Use the latest available security patch for the selected Go release.
 
 ```bash
