@@ -75,10 +75,11 @@ func TestDiskPauseKeepsDeliveryRunningAndReplaysAfterRestart(t *testing.T) {
 	defer func() {
 		cleanup, stop := context.WithTimeout(context.Background(), 5*time.Second)
 		defer stop()
-		for _, q := range []string{"SELECT pg_drop_replication_slot('" + slot + "')", "DROP PUBLICATION " + publication} {
-			if _, err := admin.Exec(cleanup, q); err != nil {
-				t.Error(err)
-			}
+		if err := dropReplicationSlot(cleanup, admin, slot); err != nil {
+			t.Error(err)
+		}
+		if _, err := admin.Exec(cleanup, "DROP PUBLICATION "+publication); err != nil {
+			t.Error(err)
 		}
 	}()
 	store, err := sqlitespool.Open(ctx, cfg.Spool.Path)

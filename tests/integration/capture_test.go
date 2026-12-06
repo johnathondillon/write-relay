@@ -105,7 +105,7 @@ func TestTransactionalCapture(t *testing.T) {
 		cleanupConn, connectErr := pgx.Connect(cleanupCtx, dsn)
 		if connectErr == nil {
 			defer cleanupConn.Close(context.Background())
-			_, _ = cleanupConn.Exec(cleanupCtx, "SELECT pg_drop_replication_slot($1)", slot)
+			_ = dropReplicationSlot(cleanupCtx, cleanupConn, slot)
 			_, _ = cleanupConn.Exec(cleanupCtx, "DROP PUBLICATION IF EXISTS "+publication)
 		}
 	})

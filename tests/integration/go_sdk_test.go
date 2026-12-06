@@ -54,7 +54,10 @@ func TestGoSDKTransactions(t *testing.T) {
 	defer func() {
 		cleanupCtx, stop := context.WithTimeout(context.Background(), 5*time.Second)
 		defer stop()
-		for _, query := range []string{"SELECT pg_drop_replication_slot('" + slot + "')", "DROP PUBLICATION IF EXISTS " + publication, "DROP TABLE IF EXISTS " + table} {
+		if err := dropReplicationSlot(cleanupCtx, admin, slot); err != nil {
+			t.Errorf("SDK fixture cleanup: %v", err)
+		}
+		for _, query := range []string{"DROP PUBLICATION IF EXISTS " + publication, "DROP TABLE IF EXISTS " + table} {
 			if _, err := admin.Exec(cleanupCtx, query); err != nil {
 				t.Errorf("SDK fixture cleanup: %v", err)
 			}
