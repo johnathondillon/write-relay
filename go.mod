@@ -4,8 +4,8 @@ go 1.26.11
 
 require (
 	github.com/jackc/pglogrepl v0.0.0-20260401131349-e37c41485510
-	github.com/jackc/pgx/v5 v5.13.0
-	golang.org/x/sys v0.47.0
+	github.com/jackc/pgx/v5 v5.10.0
+	golang.org/x/sys v0.50.0
 	gopkg.in/yaml.v3 v3.0.1
 	modernc.org/sqlite v1.58.0
 )
