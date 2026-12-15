@@ -19,6 +19,6 @@
   "devDependencies": {
     "@types/pg": "^8.15.0",
     "typescript": "~5.9.3",
-    "vue-tsc": "3.4.0"
+    "vue-tsc": "3.4.1"
   }
 }
